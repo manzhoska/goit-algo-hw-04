@@ -10,18 +10,20 @@ from pathlib import Path
 # print(Style.RESET_ALL)
 # print('Це звичайний текст після скидання стилю')
 
-current_file_path = Path(sys.argv[0])
+current_file_path = Path(input(""))
 current_folder_path = current_file_path.parent
 
 folder = Path(current_folder_path)
 def get_folder_elements(folder, indent = ''):
     for item in folder.iterdir():
-        if item.is_dir():
-            print(Fore.RED, indent, item.name)
-            get_folder_elements(item, indent = '\t')
-        elif item.is_file():
-            print(Fore.BLUE, indent + '\t', item.name)
-           
+        try:
+            if item.is_dir():
+                print(Fore.RED, indent, item.name)
+                get_folder_elements(item, indent = '\t')
+            elif item.is_file():
+                print(Fore.BLUE, indent + '\t', item.name)
+        except FileExistsError:
+            print("No file, pplease provide ")
 
 
 get_folder_elements(folder)

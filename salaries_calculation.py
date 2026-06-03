@@ -11,9 +11,9 @@ def total_salary(path):
                 val = lst[-1].strip()
                 
                 #calculations:
-                total += int(val)
+                total += float(val)
                 count += 1
-                average = int(total / count)
+                average = total / count
             return total, average
     except FileNotFoundError:
         print(f"Перевірте вірність шляху до файла. Файл не знайдено за цим шляхом: {path}")
