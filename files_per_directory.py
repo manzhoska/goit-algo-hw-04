@@ -5,25 +5,25 @@ from pathlib import Path
 # Back: BLACK, RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN, WHITE, RESET.
 # Style: DIM, NORMAL, BRIGHT, RESET_ALL
 
-# print(Fore.RED + 'Це червоний текст')
-# print(Fore.LIGHTRED_EX + 'Це текст на зеленому фоні')
-# print(Style.RESET_ALL)
-# print('Це звичайний текст після скидання стилю')
 
-current_file_path = Path(input(""))
-current_folder_path = current_file_path.parent
+if len(sys.argv) < 2:
+    # setting current directory as a path
+    current_file_path = ''
+else:
+    current_file_path = Path(sys.argv[1])
 
-folder = Path(current_folder_path)
+folder = Path(current_file_path)
 def get_folder_elements(folder, indent = ''):
     for item in folder.iterdir():
         try:
             if item.is_dir():
+                # Folders are coloured in RED
                 print(Fore.RED, indent, item.name)
                 get_folder_elements(item, indent = '\t')
             elif item.is_file():
+                # Files are coloured in BLUE
                 print(Fore.BLUE, indent + '\t', item.name)
         except FileExistsError:
-            print("No file, pplease provide ")
-
+            print("No file, please provide at least one file to the folder")
 
 get_folder_elements(folder)
